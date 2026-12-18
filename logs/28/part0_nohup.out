@@ -1,0 +1,10 @@
+=== N=28 preset=8 part=0/4 chunks=4 bin=/home/ubuntu/n_queens/src/n_queens ===
+[2026-11-21 03:27:21] part 0 chunk 0 start -> /home/ubuntu/n_queens/distribute/logs/n28_r8_part0_chunk0.log
+[2026-12-01 08:37:06] part 0 chunk 0 done: 269776457526294130
+[2026-12-01 08:37:06] part 0 chunk 1 start -> /home/ubuntu/n_queens/distribute/logs/n28_r8_part0_chunk1.log
+[2026-12-07 10:38:11] part 0 chunk 1 done: 154604235431327972
+[2026-12-07 10:38:11] part 0 chunk 2 start -> /home/ubuntu/n_queens/distribute/logs/n28_r8_part0_chunk2.log
+[2026-12-12 07:51:54] part 0 chunk 2 done: 115442365744347250
+[2026-12-12 07:51:54] part 0 chunk 3 start -> /home/ubuntu/n_queens/distribute/logs/n28_r8_part0_chunk3.log
+[2026-12-16 09:03:31] part 0 chunk 3 done: 100910587635613594
+part 0 complete.
