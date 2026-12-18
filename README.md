@@ -52,7 +52,6 @@ preset expansion, transfer, kernel, and reduction.
 | 25 | r7 / 96 | 6551 s | 8573 s | 21880 s | 3.34x |
 | 26 | r7 / 96 | ~66000 s (est.) | --- | 218592 s | ~3.31x |
 | 27 | r7 / 32 | 8.54 d | --- | 28.4 d | 3.33x |
-| 28 | r8 / 64 | 25.2 d on 32 RTX 5090 (4 groups of 8; 4 parts x 4 chunks) | | | |
 
 Notes:
 - $N=26$ r7 is estimated from the $N=25$ and $N=27$ r7 runs.
@@ -60,20 +59,18 @@ Notes:
   (r8, four parts, four chunks) on one group of eight RTX 5090 GPUs and
   reproduced the known count in 20.6 hours.
 
-## Exact results for the large boards
+## Exact result for 28-queens
 
-- $N=26$: 20.6 hours (same-configuration control; exact count
-  `22317699616364044`).
-- $N=27$: 8.54 days on eight RTX 5090 GPUs (r7; exact count
-  `234907967154122528`), 3.33x faster than the 28.4-day main v3.0 (int4/PTX) run.
-- $N=28$: 25.2 days on 32 RTX 5090 GPUs (four independent groups of eight;
-  r8; exact count
-  `2564269152506723832`).
+$N=28$: 25.2 days on 32 RTX 5090 GPUs (four independent groups of eight;
+r8; four parts x four chunks; exact count `2564269152506723832`).
 
 ## Citation
 
-If you are interested, please cite our previous paper:
+If you are interested, please cite our papers:
 
 > Guangchao Yao and Yali Li. *High-Performance N-Queens Solver on GPU:
 > Iterative DFS with Zero Bank Conflicts.* arXiv:2511.12009, 2025.
 > <https://arxiv.org/abs/2511.12009>
+
+> Guangchao Yao, Rendong Guo, and Xiaoxu Zhu.
+> *Q(28) = 2,564,269,152,506,723,832.* arXiv preprint, 2026.
