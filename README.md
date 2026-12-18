@@ -35,8 +35,6 @@ v3.0 int4/PTX solver and the $D_4$ capture solver.
 | 21 | 25337 | 18720 | 8669 | 2.92x | 2.16x |
 | 22 | 216740 | 155871 | 73793 | 2.94x | 2.11x |
 
-Production uses the reload solver from $N=20$.
-
 ## Eight-GPU end-to-end results
 
 Wall-clock time (seconds unless noted) including host-side generation,
