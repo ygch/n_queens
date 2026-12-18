@@ -1,0 +1,50 @@
+================ N=26 r8 (PRESET=8 PARTS=4 CHUNKS=4) ================
+=== N=26 preset=8 part=0/4 chunks=4 bin=/home/ubuntu/n_queens/src/n_queens ===
+[2026-12-15 14:52:42] part 0 chunk 0 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part0_chunk0.log
+[2026-12-15 16:52:33] part 0 chunk 0 done: 2348192634836646
+[2026-12-15 16:52:33] part 0 chunk 1 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part0_chunk1.log
+[2026-12-15 18:09:23] part 0 chunk 1 done: 1332467276531718
+[2026-12-15 18:09:23] part 0 chunk 2 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part0_chunk2.log
+[2026-12-15 19:10:48] part 0 chunk 2 done: 1025672902437954
+[2026-12-15 19:10:48] part 0 chunk 3 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part0_chunk3.log
+[2026-12-15 20:02:43] part 0 chunk 3 done: 874564554855098
+part 0 complete.
+=== N=26 preset=8 part=1/4 chunks=4 bin=/home/ubuntu/n_queens/src/n_queens ===
+[2026-12-15 20:02:43] part 1 chunk 0 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part1_chunk0.log
+[2026-12-15 22:01:52] part 1 chunk 0 done: 2345776362533512
+[2026-12-15 22:01:52] part 1 chunk 1 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part1_chunk1.log
+[2026-12-15 23:18:46] part 1 chunk 1 done: 1331237965297314
+[2026-12-15 23:18:46] part 1 chunk 2 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part1_chunk2.log
+[2026-12-16 00:20:19] part 1 chunk 2 done: 1024110918427244
+[2026-12-16 00:20:19] part 1 chunk 3 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part1_chunk3.log
+[2026-12-16 01:11:57] part 1 chunk 3 done: 874279523123494
+part 1 complete.
+=== N=26 preset=8 part=2/4 chunks=4 bin=/home/ubuntu/n_queens/src/n_queens ===
+[2026-12-16 01:11:57] part 2 chunk 0 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part2_chunk0.log
+[2026-12-16 03:11:13] part 2 chunk 0 done: 2349839159165684
+[2026-12-16 03:11:13] part 2 chunk 1 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part2_chunk1.log
+[2026-12-16 04:28:42] part 2 chunk 1 done: 1331585334973600
+[2026-12-16 04:28:42] part 2 chunk 2 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part2_chunk2.log
+[2026-12-16 05:30:22] part 2 chunk 2 done: 1023941615896618
+[2026-12-16 05:30:22] part 2 chunk 3 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part2_chunk3.log
+[2026-12-16 06:22:03] part 2 chunk 3 done: 874882346429868
+part 2 complete.
+=== N=26 preset=8 part=3/4 chunks=4 bin=/home/ubuntu/n_queens/src/n_queens ===
+[2026-12-16 06:22:03] part 3 chunk 0 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part3_chunk0.log
+[2026-12-16 08:21:15] part 3 chunk 0 done: 2349357553627042
+[2026-12-16 08:21:15] part 3 chunk 1 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part3_chunk1.log
+[2026-12-16 09:37:57] part 3 chunk 1 done: 1331248511690432
+[2026-12-16 09:37:57] part 3 chunk 2 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part3_chunk2.log
+[2026-12-16 10:39:32] part 3 chunk 2 done: 1024498716755356
+[2026-12-16 10:39:32] part 3 chunk 3 start -> /home/ubuntu/n_queens/distribute/logs/n26_r8_part3_chunk3.log
+[2026-12-16 11:31:25] part 3 chunk 3 done: 876044239782464
+part 3 complete.
+part0: 4 file(s), grid=4, sum=5580897368661416  OK
+part1: 4 file(s), grid=4, sum=5575404769381564  OK
+part2: 4 file(s), grid=4, sum=5580248456465770  OK
+part3: 4 file(s), grid=4, sum=5581149021855294  OK
+TOTAL: 22317699616364044
+OK
+total    = 22317699616364044
+expected = 22317699616364044
+PASS

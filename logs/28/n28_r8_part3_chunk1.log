@@ -1,0 +1,24 @@
+[2026-12-01 06:09:45.545] ===============================================================
+[2026-12-01 06:09:45.546] build: span-split v1 (64-bit queue counters)
+[2026-12-01 06:11:16.056] Constellation generation: 90510.33ms, 3734453117 subproblems
+[2026-12-01 06:22:26.989] Total constellations (padded): 3735810048, blocks: 3648252
+[2026-12-01 06:22:29.512] work split: part 3/4 chunk 1-1/4 -> 228016 blocks, 233488384 constellations
+[2026-12-01 06:22:36.201] gpu [0] start job, with 28502 blocks (29186048 subproblems).
+[2026-12-01 06:22:36.254] gpu [4] start job, with 28502 blocks (29186048 subproblems).
+[2026-12-01 06:22:36.296] gpu [5] start job, with 28502 blocks (29186048 subproblems).
+[2026-12-01 06:22:36.305] gpu [3] start job, with 28502 blocks (29186048 subproblems).
+[2026-12-01 06:22:36.317] gpu [1] start job, with 28502 blocks (29186048 subproblems).
+[2026-12-01 06:22:36.330] gpu [7] start job, with 28502 blocks (29186048 subproblems).
+[2026-12-01 06:22:36.345] gpu [2] start job, with 28502 blocks (29186048 subproblems).
+[2026-12-01 06:22:36.363] gpu [6] start job, with 28502 blocks (29186048 subproblems).
+[2026-12-07 02:10:45.310] gpu [1] finish job.
+[2026-12-07 02:36:33.040] gpu [5] finish job.
+[2026-12-07 03:57:12.153] gpu [7] finish job.
+[2026-12-07 04:29:43.071] gpu [3] finish job.
+[2026-12-07 04:35:13.129] gpu [0] finish job.
+[2026-12-07 05:21:20.602] gpu [2] finish job.
+[2026-12-07 07:12:13.200] gpu [4] finish job.
+[2026-12-07 07:13:33.176] gpu [6] finish job.
+[2026-12-07 07:13:33.176] CUDA kernel time: 521458272.00ms
+[2026-12-07 07:13:37.769] cuda 28 queens result 154684268459528474, calc time: [522232224.00ms]
+[2026-12-07 07:13:37.770] ===============================================================

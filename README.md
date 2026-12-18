@@ -1,54 +1,79 @@
 # n_queens
-n_queens using openmp and cuda to accelerate.
-# Usage
-* sh compile.sh
-* ./n_queens 19 6
-# Differences between versions
-* v1.0: Basic implementation, plus int4 optimization;
-* v2.0: Inline PTX optimization;
-* v2.1: Dynamic task fetching optimization;
-* v3.0: Further inline PTX optimization;
 
-The following results are achieved based on v2.1. v3.0 has a slight improvement, can roughly bring about 1%~4% speedup.
-# Run time(ms)
-| N  |  CPU |Openmp| 4090 | A100 | 5090 | H800 |   Count     |
-|:--:|-----:|-----:|-----:|-----:|-----:|-----:|------------:|
-| 13 |    12|     2|   107|   123|   185|   558|        73712|
-| 14 |    66|     4|   108|   166|   193|   614|       365596|
-| 15 |   410|    20|   110|   174|   197|   627|      2279184|
-| 16 |  2285|   110|   116|   209|   202|   645|     14772512|
-| 17 | 15188|   756|   126|   247|   209|   670|     95815104|
-| 18 |114134|  5834|   183|   267|   261|   791|    666090624|
-| 19 |859313| 45275|   609|  1074|   557|  1138|   4968057848|
-| 20 |  x   |368940|  3636|  6415|  2778|  4140|  39029188884|
-| 21 |  x   |  x   | 28551| 51741| 21242| 29248| 314666222712|
-| 22 |  x   |  x   |245090|444272|180364|249886|2691008701644|
-1. CPU is AMD 9950x3D;
-2. Openmp uses 32 threads on AMD 9950x3D; 
-3. single 4090/A100/5090/H800 with pre-placing first 6 rows under configuration2.
+CUDA solver for exact N-Queens counting using the $D_4$ constellation
+decomposition, a depth-indexed 16-byte reload stack, and preemptible
+slice scheduling.
 
-With one single GPU card, for solving N <= 22, best parameters are: pre-placing first 5 rows with configuration3.
+## Versions
 
-# Cuda runtimes(s) for larger N
-|  N   | 20 | 21  | 22  | 23  | 24 | 25  |
-|:----:|---:|----:|----:|----:|---:|----:|
-|8 5090|2.15|4.91 |29.10|232.7|2205|21880|
-|8 4090|2.58|6.16 |37.46|308.5|2840|28332|
-|8 A100|2.89|9.24 |67.58|562.0|5307|53104|
+- `main` v3.0: int4/PTX solver (previous baseline).
+- `faf-cuda-reload` v4: $D_4$ constellation + depth-indexed reload kernel +
+  preemptible slice scheduler (this branch).
 
-* Pre-placing first 6 rows under configuration2.
+## Usage
 
-# Cuda runtime for 26-queens
-2.5 days
+```bash
+cd src && bash compile.sh
+./src/n_queens <N> [preset_queens]   # N in [6,28], preset_queens default 6
+```
 
-* 8 RTX 5090 with pre-placing first 6 rows under configuration2.
+The production preset is 6 for $N=20$--21, 7 for $22\le N\le27$, and 8 for
+the $N=28$ campaign.  `NQ_BLOCK`, `NQ_K`, and `NQ_SLICE` override the
+per-$N$ block size, queue depth, and slice budget.
 
-# Cuda runtime for 27-queens
-28.4 days
+## Single-GPU results
 
-* 8 RTX 5090 with pre-placing first 7 rows under configuration2.
+Kernel time (ms) on one RTX 4090; the last two columns are speedups over the
+v3.0 int4/PTX solver and the $D_4$ capture solver.
 
-# Projected cuda runtime for 28-queens
-340 days = 28.4 * 10.52 * 1.14
+| N | v3.0 (int4/PTX) | $D_4$ capture | v4 reload (depth-indexed) | vs v3.0 | vs $D_4$ |
+|---:|---:|---:|---:|---:|---:|
+| 17 | 126 | 136 | 137 | 0.92x | 0.99x |
+| 18 | 181 | 196 | 179 | 1.01x | 1.09x |
+| 19 | 566 | 443 | 306 | 1.85x | 1.45x |
+| 20 | 3307 | 2417 | 1218 | 2.72x | 1.98x |
+| 21 | 25337 | 18720 | 8669 | 2.92x | 2.16x |
+| 22 | 216740 | 155871 | 73793 | 2.94x | 2.11x |
 
-* 8 RTX 5090 with pre-placing first 6 rows under configuration1.
+Production uses the reload solver from $N=20$.
+
+## Eight-GPU end-to-end results
+
+Wall-clock time (seconds unless noted) including host-side generation,
+preset expansion, transfer, kernel, and reduction.
+
+| N | preset / block | 8x5090 | 8x4090 | v3.0 (8x5090) | speedup |
+|---:|:---:|---:|---:|---:|---:|
+| 20 | r6 / 128 | 1.69 s | 2.17 s | 2.15 s | 1.27x |
+| 21 | r6 / 32 | 3.85 s | 4.03 s | 4.91 s | 1.28x |
+| 22 | r7 / 64 | 14.7 s | 16.5 s | 29.1 s | 1.98x |
+| 23 | r7 / 64 | 77.1 s | 98.9 s | 232.7 s | 3.02x |
+| 24 | r7 / 32 | 666 s | 867 s | 2205 s | 3.31x |
+| 25 | r7 / 96 | 6551 s | 8573 s | 21880 s | 3.34x |
+| 26 | r7 / 96 | ~66000 s (est.) | --- | 218592 s | ~3.31x |
+| 27 | r7 / 32 | 8.54 d | --- | 28.4 d | 3.33x |
+| 28 | r8 / 64 | 25.2 d on 32 RTX 5090 (4 groups of 8; 4 parts x 4 chunks) | | | |
+
+Notes:
+- $N=26$ r7 is estimated from the $N=25$ and $N=27$ r7 runs.
+- The measured $N=26$ control used the $N=28$ binary/configuration
+  (r8, four parts, four chunks) on one group of eight RTX 5090 GPUs and
+  reproduced the known count in 20.6 hours.
+
+## Exact results for the large boards
+
+- $N=26$: 20.6 hours (same-configuration control; exact count
+  `22317699616364044`).
+- $N=27$: 8.54 days on eight RTX 5090 GPUs (r7; exact count
+  `234907967154122528`), 3.33x faster than the 28.4-day main v3.0 (int4/PTX) run.
+- $N=28$: 25.2 days on 32 RTX 5090 GPUs (four independent groups of eight;
+  r8; exact count
+  `2564269152506723832`).
+
+## Citation
+
+If you are interested, please cite our previous paper:
+
+> Guangchao Yao and Yali Li. *High-Performance N-Queens Solver on GPU:
+> Iterative DFS with Zero Bank Conflicts.* arXiv:2511.12009, 2025.
+> <https://arxiv.org/abs/2511.12009>

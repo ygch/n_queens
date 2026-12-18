@@ -1,0 +1,15 @@
+=== N=28 preset=8 part=2/4 chunks=4 bin=/home/ubuntu/n_queens/src/n_queens ===
+[2026-11-21 03:44:24] part 2 chunk 0 start -> /home/ubuntu/n_queens/distribute/logs/n28_r8_part2_chunk0.log
+[2026-11-30 23:25:26] part 2 chunk 0 done: 270024656909701522
+[2026-11-30 23:25:26] part 2 chunk 1 start -> /home/ubuntu/n_queens/distribute/logs/n28_r8_part2_chunk1.log
+[2026-12-06 20:23:40] part 2 chunk 1 done: 154716154241777754
+[2026-12-06 20:23:40] part 2 chunk 2 start -> /home/ubuntu/n_queens/distribute/logs/n28_r8_part2_chunk2.log
+[2026-12-06 20:36:33] part 2 chunk 2 FAILED rc=1; see /home/ubuntu/n_queens/distribute/logs/n28_r8_part2_chunk2.log
+=== N=28 preset=8 part=2/4 chunks=4 bin=/home/ubuntu/n_queens/src/n_queens ===
+[2026-12-06 23:43:59] skip chunk 0 (done: 270024656909701522)
+[2026-12-06 23:43:59] skip chunk 1 (done: 154716154241777754)
+[2026-12-06 23:43:59] part 2 chunk 2 start -> /home/ubuntu/n_queens/distribute/logs/n28_r8_part2_chunk2.log
+[2026-12-11 17:04:09] part 2 chunk 2 done: 115460033336887094
+[2026-12-11 17:04:09] part 2 chunk 3 start -> /home/ubuntu/n_queens/distribute/logs/n28_r8_part2_chunk3.log
+[2026-12-15 14:54:11] part 2 chunk 3 done: 100940308145248586
+part 2 complete.
