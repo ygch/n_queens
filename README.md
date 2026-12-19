@@ -69,11 +69,8 @@ r8; four parts x four chunks; exact count `2564269152506723832`).
 
 ## Citation
 
-If you are interested, please cite our papers:
+If you are interested, please cite our paper:
 
 > Guangchao Yao and Yali Li. *High-Performance N-Queens Solver on GPU:
 > Iterative DFS with Zero Bank Conflicts.* arXiv:2511.12009, 2025.
 > <https://arxiv.org/abs/2511.12009>
-
-> Guangchao Yao, Rendong Guo, and Xiaoxu Zhu.
-> *Q(28) = 2,564,269,152,506,723,832.* arXiv preprint, 2026.
