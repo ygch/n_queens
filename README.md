@@ -6,9 +6,14 @@ slice scheduling.
 
 ## Versions
 
-- `main` v3.0: int4/PTX solver (previous baseline).
-- `faf-cuda-reload` v4: $D_4$ constellation + depth-indexed reload kernel +
-  preemptible slice scheduler (this branch).
+All versions are on `main` and distinguished by tags:
+
+- `v1.0`: basic implementation with int4 stack optimization.
+- `v2.0`: inline PTX optimization.
+- `v2.1`: dynamic task fetching optimization.
+- `v3.0`: further inline PTX optimization (int4/PTX baseline).
+- `v4.0`: $D_4$ constellation + depth-indexed reload kernel + preemptible
+  slice scheduler (current).
 
 ## Usage
 
